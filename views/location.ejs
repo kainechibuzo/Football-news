@@ -1,0 +1,56 @@
+<%- include('partials/header') %>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow"><span class="eyebrow-line"></span>Location &amp; hours</p>
+    <h1 class="page-title">Find us in Akowonjo</h1>
+    <p class="page-sub">Easy to reach, right on Akowonjo Road — walk in or book ahead.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container loc-grid">
+    <div class="loc-map">
+      <iframe
+        src="<%= site.contact.mapEmbed %>"
+        title="Map — <%= site.brand.name %>"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen></iframe>
+    </div>
+    <div class="loc-cards">
+      <div class="loc-card">
+        <h3 class="loc-title">Address</h3>
+        <p><%= site.contact.address %></p>
+        <a class="text-link" href="<%= site.contact.mapsLink %>" target="_blank" rel="noopener">Get directions →</a>
+      </div>
+      <div class="loc-card">
+        <h3 class="loc-title">Hours</h3>
+        <p class="loc-hours-note"><%= site.contact.hoursNote %></p>
+        <table class="hours-table">
+          <% site.contact.hours.forEach(function(h){ %>
+          <tr><td><%= h.days %></td><td class="hours-time"><%= h.time %></td></tr>
+          <% }) %>
+        </table>
+      </div>
+      <div class="loc-card">
+        <h3 class="loc-title">Call or message</h3>
+        <p><a class="text-link" href="tel:+<%= site.contact.phoneIntl.replace(/\D/g, '') %>"><%= site.contact.phone %></a></p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="https://wa.me/<%= site.contact.whatsapp %>" target="_blank" rel="noopener">WhatsApp Us</a>
+          <a class="btn btn-ghost" href="/contact">Book Appointment</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-cream">
+  <div class="container amenity-row">
+    <% site.amenities.forEach(function(a){ %>
+    <div class="amenity"><span class="amenity-mark">✦</span><%= a %></div>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

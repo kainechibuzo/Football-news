@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin — <%= site.brand.name %></title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23b18a2e'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' fill='%23ffffff' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <div id="adminApp" class="admin-app">
+    <!-- LOGIN VIEW -->
+    <div id="loginView" class="login-view hidden">
+      <form class="login-card" id="loginForm">
+        <span class="login-logo">F</span>
+        <h1>Admin Dashboard</h1>
+        <p class="login-sub"><%= site.brand.name %> — site management</p>
+        <label for="adminPw">Password</label>
+        <input type="password" id="adminPw" autocomplete="current-password" placeholder="Enter admin password" />
+        <button type="submit" class="a-btn a-btn-gold">Log in</button>
+        <p class="login-err" id="loginErr"></p>
+        <a class="login-back" href="/">← Back to website</a>
+      </form>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashView" class="dash-view hidden">
+      <aside class="dash-side">
+        <div class="dash-brand">
+          <span class="login-logo small">F</span>
+          <div>
+            <strong>Finest Hiz &amp; Herz</strong>
+            <small>Admin dashboard</small>
+          </div>
+        </div>
+        <nav class="dash-nav" id="dashNav">
+          <button class="dash-tab is-active" data-tab="overview">Overview &amp; Bookings</button>
+          <button class="dash-tab" data-tab="site">Site Content</button>
+          <button class="dash-tab" data-tab="services">Services</button>
+          <button class="dash-tab" data-tab="gallery">Gallery &amp; Media</button>
+          <button class="dash-tab" data-tab="testimonials">Testimonials</button>
+          <button class="dash-tab" data-tab="backup">Backup &amp; Transfer</button>
+        </nav>
+        <div class="dash-side-foot">
+          <a class="a-link" href="/" target="_blank">View website ↗</a>
+          <button class="a-link" id="logoutBtn">Log out</button>
+        </div>
+      </aside>
+
+      <main class="dash-main">
+        <header class="dash-top">
+          <h1 id="tabTitle">Overview</h1>
+          <span class="dash-saved" id="saveFlash"></span>
+        </header>
+
+        <!-- OVERVIEW -->
+        <section class="dash-pane is-active" id="pane-overview">
+          <div class="stat-row">
+            <div class="stat-card"><strong id="statBookings">0</strong><span>New booking requests</span></div>
+            <div class="stat-card"><strong id="statServices">0</strong><span>Services listed</span></div>
+            <div class="stat-card"><strong id="statGallery">0</strong><span>Gallery images</span></div>
+            <div class="stat-card"><strong id="statRating">—</strong><span>Google rating</span></div>
+          </div>
+          <div class="a-card">
+            <div class="a-card-head">
+              <h2>Booking requests</h2>
+              <span class="muted">Shown to you only — not on the public site.</span>
+            </div>
+            <div id="bookingsList"></div>
+          </div>
+        </section>
+
+        <!-- SITE CONTENT -->
+        <section class="dash-pane" id="pane-site">
+          <div class="a-card">
+            <h2>Brand &amp; hero</h2>
+            <div class="f2">
+              <div class="form-group"><label>Brand name</label><input type="text" id="s_brandName" /></div>
+              <div class="form-group"><label>Tagline (under logo)</label><input type="text" id="s_brandTag" /></div>
+            </div>
+            <div class="form-group"><label>Hero headline</label><input type="text" id="s_heroTitle" /></div>
+            <div class="form-group"><label>Hero subtitle</label><textarea id="s_heroSub" rows="3"></textarea></div>
+            <div class="form-group"><label>Meta description (SEO)</label><textarea id="s_metaDesc" rows="2"></textarea></div>
+          </div>
+
+          <div class="a-card">
+            <h2>About page</h2>
+            <div class="form-group"><label>About title</label><input type="text" id="s_aboutTitle" /></div>
+            <div class="form-group"><label>About text</label><textarea id="s_aboutText" rows="4"></textarea></div>
+            <div class="f2">
+              <div class="form-group"><label>Mission title</label><input type="text" id="s_missionTitle" /></div>
+              <div class="form-group"><label>Mission text</label><textarea id="s_missionText" rows="2"></textarea></div>
+            </div>
+            <div class="form-group"><label>Values (one per line)</label><textarea id="s_values" rows="5"></textarea></div>
+          </div>
+
+          <div class="a-card">
+            <h2>Contact &amp; location</h2>
+            <div class="f2">
+              <div class="form-group"><label>Phone (display)</label><input type="text" id="s_phone" /></div>
+              <div class="form-group"><label>WhatsApp number (intl, digits only)</label><input type="text" id="s_whatsapp" /></div>
+            </div>
+            <div class="f2">
+              <div class="form-group"><label>Email</label><input type="text" id="s_email" /></div>
+              <div class="form-group"><label>Google rating</label><input type="text" id="s_rating" /></div>
+            </div>
+            <div class="f2">
+              <div class="form-group"><label>Review count</label><input type="text" id="s_reviewCount" /></div>
+              <div class="form-group"><label>Hours note</label><input type="text" id="s_hoursNote" /></div>
+            </div>
+            <div class="form-group"><label>Address</label><input type="text" id="s_address" /></div>
+            <div class="form-group"><label>Google Maps embed URL</label><input type="text" id="s_mapEmbed" /></div>
+            <div class="form-group"><label>Google reviews link</label><input type="text" id="s_googleUrl" /></div>
+            <div class="f2">
+              <div class="form-group"><label>Instagram (optional)</label><input type="text" id="s_instagram" /></div>
+              <div class="form-group"><label>Facebook (optional)</label><input type="text" id="s_facebook" /></div>
+            </div>
+            <div class="form-group"><label>Hours table (days | time, one per line)</label><textarea id="s_hours" rows="3"></textarea></div>
+          </div>
+
+          <div class="a-card">
+            <h2>Amenities &amp; extras</h2>
+            <div class="form-group"><label>Amenities (one per line)</label><textarea id="s_amenities" rows="6"></textarea></div>
+            <div class="f2">
+              <div class="form-group"><label>Training title</label><input type="text" id="s_trainTitle" /></div>
+              <div class="form-group"><label>Training CTA text</label><input type="text" id="s_trainCta" /></div>
+            </div>
+            <div class="form-group"><label>Training text</label><textarea id="s_trainText" rows="3"></textarea></div>
+          </div>
+
+          <div class="a-card">
+            <h2>Main photos</h2>
+            <div class="f2">
+              <div class="form-group">
+                <label>Hero image</label>
+                <div class="img-pick" id="heroPick"><img id="heroPickImg" alt="" /><div class="img-pick-actions"><button class="a-btn" data-pick="hero" data-media="hero">Change / upload</button></div></div>
+              </div>
+              <div class="form-group">
+                <label>About image</label>
+                <div class="img-pick" id="aboutPick"><img id="aboutPickImg" alt="" /><div class="img-pick-actions"><button class="a-btn" data-pick="about" data-media="about">Change / upload</button></div></div>
+              </div>
+            </div>
+          </div>
+
+          <button class="a-btn a-btn-gold save-btn" data-save="site">Save site content</button>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="dash-pane" id="pane-services">
+          <div id="servicesEditor"></div>
+          <button class="a-btn a-btn-ghost" id="addCategoryBtn">+ Add category</button>
+          <button class="a-btn a-btn-gold save-btn" data-save="services">Save services</button>
+        </section>
+
+        <!-- GALLERY -->
+        <section class="dash-pane" id="pane-gallery">
+          <div class="a-card">
+            <h2>Upload images</h2>
+            <p class="muted">Upload as many as you like — they are saved to the site's <code>/uploads</code> folder.</p>
+            <input type="file" id="uploadInput" accept="image/*" multiple />
+            <div class="upload-status" id="uploadStatus"></div>
+            <div class="media-grid" id="mediaGrid"></div>
+          </div>
+          <div class="a-card">
+            <h2>Gallery items</h2>
+            <p class="muted">Add uploaded images to the gallery, edit captions, tags, and featured status.</p>
+            <div id="galleryEditor"></div>
+            <div class="f2">
+              <select id="newGalleryMedia"><option value="">— choose an uploaded image —</option></select>
+              <div class="f2-inline">
+                <input type="text" id="newGalleryCap" placeholder="Caption" />
+                <input type="text" id="newGalleryTag" placeholder="Tag (e.g. Nails)" />
+              </div>
+            </div>
+            <button class="a-btn a-btn-ghost" id="addGalleryBtn">+ Add to gallery</button>
+            <button class="a-btn a-btn-gold save-btn" data-save="gallery">Save gallery</button>
+          </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="dash-pane" id="pane-testimonials">
+          <div id="testimonialsEditor"></div>
+          <button class="a-btn a-btn-ghost" id="addTestimonialBtn">+ Add testimonial</button>
+          <button class="a-btn a-btn-gold save-btn" data-save="testimonials">Save testimonials</button>
+        </section>
+
+        <!-- BACKUP -->
+        <section class="dash-pane" id="pane-backup">
+          <div class="a-card">
+            <h2>Download a full backup</h2>
+            <p class="muted">Creates a single .zip containing all site content and every image. Keep it safe — or use it to move the site to a new computer/host.</p>
+            <button class="a-btn a-btn-gold" id="backupBtn">Download backup (.zip)</button>
+          </div>
+          <div class="a-card">
+            <h2>Restore from a backup</h2>
+            <p class="muted">Upload a backup .zip to replace all site content and images with the backup's version.</p>
+            <input type="file" id="restoreInput" accept=".zip" />
+            <p class="restore-status" id="restoreStatus"></p>
+          </div>
+          <div class="a-card">
+            <h2>How to transfer this project</h2>
+            <ol class="steps">
+              <li>Download the backup zip above (it contains content + images).</li>
+              <li>Copy the whole project folder to the new computer — or run <code>npm install &amp;&amp; npm start</code> there.</li>
+              <li>For hosting: upload the folder, install with <code>npm install</code>, start with <code>npm start</code>.</li>
+              <li>To restore content, log in to this dashboard on the new site and use "Restore from a backup".</li>
+            </ol>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Hidden file input used by image pickers -->
+  <input type="file" id="hiddenUpload" accept="image/*" class="hidden" />
+
+  <!-- Media chooser modal -->
+  <div class="modal hidden" id="mediaModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Choose an image</h3>
+        <button class="modal-close" id="mediaModalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted">Upload a new image or pick one you already uploaded.</p>
+        <button class="a-btn a-btn-ghost" id="modalUploadBtn">+ Upload new image</button>
+        <div class="media-grid modal-media" id="modalMediaGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Initial content document, injected server-side so the dashboard
+    // starts instantly without an extra request.
+    window.__INITIAL_DATA__ = <%- JSON.stringify(site) %>;
+    window.__LOGGED_IN__ = <%= loggedIn ? 'true' : 'false' %>;
+  </script>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

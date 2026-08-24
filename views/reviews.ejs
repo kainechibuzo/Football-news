@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow"><span class="eyebrow-line"></span>Reviews</p>
+    <h1 class="page-title">Loved by our clients</h1>
+    <div class="rating-big">
+      <span class="rating-big-num"><%= site.contact.rating %></span>
+      <div class="rating-big-side">
+        <span class="stars gold-stars">★★★★★</span>
+        <span class="muted-text"><%= site.contact.reviewCount %> Google reviews</span>
+      </div>
+    </div>
+    <a class="btn btn-ghost" href="<%= site.contact.googleReviewsUrl %>" target="_blank" rel="noopener">Read all reviews on Google</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="review-grid">
+      <% site.testimonials.forEach(function(t){ %>
+      <article class="review-card">
+        <div class="stars gold-stars"><%= '★'.repeat(Math.max(1, t.rating)) %></div>
+        <p class="review-text">“<%= t.text %>”</p>
+        <footer class="review-foot">
+          <span class="review-avatar" aria-hidden="true"><%= t.name.charAt(0) %></span>
+          <cite class="review-name"><%= t.name %></cite>
+        </footer>
+      </article>
+      <% }) %>
+    </div>
+    <div class="center cta-note">
+      <p class="muted-text">Had a lovely visit? We'd love to hear from you.</p>
+      <a class="btn btn-gold" href="<%= site.contact.googleReviewsUrl %>" target="_blank" rel="noopener">Leave a review on Google</a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

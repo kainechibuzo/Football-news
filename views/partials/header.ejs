@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= pageTitle ? pageTitle + ' · ' : '' %><%= site.brand.name %> — <%= site.brand.tagline %></title>
+  <meta name="description" content="<%= site.brand.metaDescription %>" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23b18a2e'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' fill='%23ffffff' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="page-<%= page %>">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-name"><%= site.brand.name %></span>
+        <span class="brand-tag"><%= site.brand.tagline %></span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+        <a href="/" class="<%= page === 'home' ? 'active' : '' %>">Home</a>
+        <a href="/services" class="<%= page === 'services' ? 'active' : '' %>">Services</a>
+        <a href="/gallery" class="<%= page === 'gallery' ? 'active' : '' %>">Gallery</a>
+        <a href="/about" class="<%= page === 'about' ? 'active' : '' %>">About</a>
+        <a href="/reviews" class="<%= page === 'reviews' ? 'active' : '' %>">Reviews</a>
+        <a href="/location" class="<%= page === 'location' ? 'active' : '' %>">Location</a>
+        <a href="/contact" class="nav-cta <%= page === 'contact' ? 'active' : '' %>">Book Now</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
