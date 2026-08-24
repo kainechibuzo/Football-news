@@ -1,5 +1,2 @@
-node_modules/
-data/bookings.json
-*.log
-.env
 .DS_Store
+*.log
